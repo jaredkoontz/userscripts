@@ -1,14 +1,14 @@
 // ==UserScript==
-// @name         CustomsForge Bulk Downloader (Integrated Button)
-// @namespace    https://ignition4.customsforge.com/
-// @version      2025.11.13
-// @description  Adds a "Download All" button inside #nav-controls to open all collectedcdlcs/toggle links in #search_table
-// @match        https://ignition4.customsforge.com/*
-// @grant        none
+// @name CustomsForge Bulk Downloader
+// @namespace https://ignition4.customsforge.com/
+// @version 2026.02.09
+// @description Adds a "Download All" button inside #nav-controls to open all collectedcdlcs/toggle links in #search_table
+// @match https://ignition4.customsforge.com/*
+// @grant GM_log
 // ==/UserScript==
 
 
-// todo we are redownloading. do we want to just get the ones that say "Download and add to Collection"
+// we are redownloading. do we want to just get the ones that say "Download and add to Collection"
 
 (function () {
     'use strict';
@@ -36,6 +36,28 @@
         const links = Array.from(
             table.querySelectorAll('a[href*="/user/collectedcdlcs/toggle/"]')
         ).filter(a => {
+            // can do further filtering here if you want
+
+            // // Find the row this link belongs to
+            // const row = a.closest('tr');
+            // if (!row) return false;
+            //
+            // // Find the album cell (adjust selector if needed)
+            // const albumCell =
+            //     row.querySelector('[data-column="album"]') ||
+            //     row.querySelector('.album') ||
+            //     row.querySelector('td:nth-child(3)'); // ← fallback
+            //
+            // const albumText = albumCell?.textContent?.toLowerCase() || '';
+            // GM_log(albumText)
+            //
+            // if (albumText.includes(' ost')) {
+            //     GM_log('Keeping link')
+            //     return true;
+            // } else {
+            //     GM_log('discarding link')
+            //     return false;
+            // }
             return a.id !== 'remove_from_collection';
 
         });
@@ -45,7 +67,7 @@
             return;
         }
 
-        console.log(`Found ${links} CDLC links.`);
+        GM_log(`Found ${links} CDLC links.`);
 
         if (!confirm(`Open ${links.length} CDLC links in new tabs?`)) return;
 
@@ -66,15 +88,12 @@
 
         const button = createDownloadButton(handleBulkDownload);
         navControls.appendChild(button);
-
-        console.log('✅ Download All button added to #nav-controls');
     }
 
-    /** Main initializer that starts polling for #nav-controls */
     function init() {
-        console.log('init called');
+        GM_log('init called');
         const check = setInterval(() => {
-            console.log('running');
+            GM_log('running');
             const nav = document.querySelector('#nav-controls');
             if (nav) {
                 clearInterval(check);
@@ -83,7 +102,7 @@
         }, 300);
     }
 
-    console.log('CustomsForge Bulk Downloader script loaded.');
+    GM_log('CustomsForge Bulk Downloader script loaded.');
 
     // Run init depending on current readyState to avoid missing DOMContentLoaded
     if (document.readyState === 'loading') {
