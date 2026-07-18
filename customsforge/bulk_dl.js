@@ -27,7 +27,7 @@
 
     /** Opens all collectedcdlcs/toggle links in new tabs */
     function handleBulkDownload() {
-        const table = document.querySelector('#search_table');
+        const table = document.querySelector('#cdlc-table');
         if (!table) {
             alert('Table not found yet — wait until it loads.');
             return;
