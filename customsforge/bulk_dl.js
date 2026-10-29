@@ -41,6 +41,7 @@
     }
 
     /** Opens all collectedcdlcs/toggle links in new tabs */
+
     /*
     // can do further filtering here if you want. do it in the filter function
 
@@ -95,6 +96,7 @@
             }, i * 20_000);
         });
     }
+
     /** Ensures the button exists in the current navigation controls.*/
     function injectButton() {
         const navControls = document.querySelector(NAV_SELECTOR);

@@ -24,7 +24,7 @@
         }
     `);
 
-    function videosToHide(given_text){
+    function videosToHide(given_text) {
         return given_text.includes('Members only') || given_text.includes('Members first')
     }
 
@@ -49,7 +49,7 @@
 
     // Observe for page changes
     const observer = new MutationObserver(() => hideVideos());
-    observer.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.body, {childList: true, subtree: true});
 
     // Re-run when scrolling
     window.addEventListener('scroll', hideVideos);

@@ -10,13 +10,12 @@
 // @grant    GM_addStyle
 
 
-
 pay_wall = ".trial-modal"
 
-waitForKeyElements (pay_wall, actionFunction);
+waitForKeyElements(pay_wall, actionFunction);
 
-function actionFunction (jNode) {
+function actionFunction(jNode) {
 
-$(pay_wall).parent().remove();
+    $(pay_wall).parent().remove();
 
 }
